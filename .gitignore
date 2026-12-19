@@ -1,0 +1,11 @@
+﻿.next/
+.audit-local/
+node_modules/
+.env*
+!.env.example
+*.sqlite*
+*.tsbuildinfo
+next-env.d.ts
+debug.log
+01-Homepage-Desktop.png
+01-Homepage-Mobile.png

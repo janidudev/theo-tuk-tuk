@@ -34,6 +34,7 @@ export async function query<T>(sql: string, args: Value[] = []): Promise<T[]> {
 export async function service(slug: string): Promise<Service | undefined> {
   const base = offers.find((o) => o.slug === slug);
   if (!base) return;
+  if (!demo && !process.env.DATABASE_URL) return { ...base, revision: 0 };
   const [override] = await query<{ description: string; revision: number }>(
     "SELECT description,revision FROM services WHERE slug=$1",
     [slug],
